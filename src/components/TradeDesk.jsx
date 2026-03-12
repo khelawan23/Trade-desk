@@ -526,8 +526,8 @@ function PortfolioPanel({portfolio,allData,onRemove}) {
 // ════════════════════════════════════════════════════════════════
 function DetailPanel({d}) {
   const rsiN=parseFloat(d.rsi);
-  const rc=rsiN<40?'var(--buy)':rsiN>60?'var(--sell)':'var(--muted2)';
-  const mc=parseFloat(d.histogram)>0?'var(--buy)':'var(--sell)';
+  const rc=rsiN<40?'#00e676':rsiN>60?'#f43f5e':'#6b6f9a';
+  const mc=parseFloat(d.histogram)>0?'#00e676':'#f43f5e';
 
   const Card=({title,rows,sparkColor,sparkBB})=>(
     <div style={{background:'var(--s1)',border:'1px solid var(--border)',borderRadius:'12px',padding:'14px 16px'}}>
@@ -544,14 +544,14 @@ function DetailPanel({d}) {
 
   return (
     <div style={{padding:'20px 24px',background:'var(--s3)',borderTop:'1px solid var(--border)',display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:'16px'}}>
-      <Card title="RSI (14)" sparkColor="var(--accent)"
+      <Card title="RSI (14)" sparkColor="#4f6ef7"
         rows={[['RSI Value',d.rsi,rc],['Condition',rsiN<30?'Oversold':rsiN>70?'Overbought':rsiN<45?'Weak':'Strong',rc],['Signal',rsiN<40?'BUY':rsiN>60?'SELL':'HOLD',rc]]}/>
       <Card title="MACD (12,26,9)" sparkColor={mc}
-        rows={[['MACD',d.macd,mc],['Signal Line',d.macdSignal,'var(--text)'],['Histogram',`${parseFloat(d.histogram)>0?'▲':'▼'} ${d.histogram}`,mc]]}/>
-      <Card title="Moving Averages" sparkColor="var(--hold)"
-        rows={[['SMA 20',`₹${d.sma20}`,parseFloat(d.price)>parseFloat(d.sma20)?'var(--buy)':'var(--sell)'],['SMA 50',`₹${d.sma50}`,parseFloat(d.price)>parseFloat(d.sma50)?'var(--buy)':'var(--sell)'],['EMA 20',`₹${d.ema20}`,parseFloat(d.price)>parseFloat(d.ema20)?'var(--buy)':'var(--sell)']]}/>
-      <Card title="Bollinger Bands" sparkColor="var(--hold)" sparkBB={d.bb||undefined}
-        rows={d.bb?[['Upper',`₹${d.bb.upper}`,'var(--sell)'],['Middle',`₹${d.bb.middle}`,'var(--muted2)'],['Lower',`₹${d.bb.lower}`,'var(--buy)']]:[['-','Insufficient data','var(--muted2)'],['-','—','var(--muted2)'],['-','—','var(--muted2)']]}/>
+        rows={[['MACD',d.macd,mc],['Signal Line',d.macdSignal,'#eef0fb'],['Histogram',`${parseFloat(d.histogram)>0?'▲':'▼'} ${d.histogram}`,mc]]}/>
+      <Card title="Moving Averages" sparkColor="#ffa502"
+        rows={[['SMA 20',`₹${d.sma20}`,parseFloat(d.price)>parseFloat(d.sma20)?'#00e676':'#f43f5e'],['SMA 50',`₹${d.sma50}`,parseFloat(d.price)>parseFloat(d.sma50)?'#00e676':'#f43f5e'],['EMA 20',`₹${d.ema20}`,parseFloat(d.price)>parseFloat(d.ema20)?'#00e676':'#f43f5e']]}/>
+      <Card title="Bollinger Bands" sparkColor="#ffa502" sparkBB={d.bb||undefined}
+        rows={d.bb?[['Upper',`₹${d.bb.upper}`,'#f43f5e'],['Middle',`₹${d.bb.middle}`,'#6b6f9a'],['Lower',`₹${d.bb.lower}`,'#00e676']]:[['-','Insufficient data','#6b6f9a'],['-','—','#6b6f9a'],['-','—','#6b6f9a']]}/>
 
       {/* Duration — full width */}
       <div style={{gridColumn:'span 4',background:'var(--s1)',border:'1px solid var(--border)',borderRadius:'12px',padding:'16px 20px'}}>
